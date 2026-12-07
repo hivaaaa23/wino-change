@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="margin:0;background:#fafbfb;overflow:hidden">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const r = new T.WebGLRenderer({antialias:true, alpha:true});
+r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); document.body.append(r.domElement);
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, innerWidth/innerHeight, .01, 10);
+scene.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;
+new OrbitControls(cam, r.domElement);
+
+new GLTFLoader().load('01_wave_hi.glb', ({scene: m}) => {
+  m.traverse(o => { if (o.isMesh) { o.geometry.computeVertexNormals(); o.material.flatShading = false; } });
+  const box = new T.Box3().setFromObject(m);
+  m.position.sub(box.getCenter(new T.Vector3())); scene.add(m);
+  cam.position.z = box.getSize(new T.Vector3()).y * 2.4; cam.lookAt(0,0,0);
+});
+r.setAnimationLoop(() => r.render(scene, cam));
+addEventListener('resize', () => { cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); });
+</script>

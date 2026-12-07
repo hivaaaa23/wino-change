@@ -1,0 +1,49 @@
+{
+  "appId": "com.wino.desktop",
+  "productName": "Wino",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/assets/aistudio/**",
+    "dist-electron/**/*",
+    "public/**/*",
+    "!public/assets/aistudio/**",
+    "build/**/*",
+    "!public/NOVA-Desktop-Buddy.zip",
+    "!dist/NOVA-Desktop-Buddy.zip"
+  ],
+  "extraFiles": [
+    {
+      "from": "README-USER.txt",
+      "to": "README-USER.txt"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "artifactName": "${productName} Setup.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Wino",
+    "uninstallDisplayName": "Wino",
+    "runAfterFinish": true
+  },
+  "electronLanguages": [
+    "en-US",
+    "fa"
+  ],
+  "compression": "maximum"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NOVA Desktop Buddy",
+  "description": "A Windows 11 desktop companion connected to the NOVA personal care web application, featuring the 3D buddy, mindful reminders, and self-care schedules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
